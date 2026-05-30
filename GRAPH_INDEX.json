@@ -1,0 +1,1806 @@
+{
+  "generated_at": "2026-05-30T11:05:59.981Z",
+  "nodes": [
+    {
+      "id": "root.graph_index",
+      "path": "GRAPH_INDEX.md",
+      "title": "Graph Index",
+      "type": "project_context",
+      "status": "active",
+      "tags": [
+        "graph",
+        "generated"
+      ],
+      "domain": [
+        "ai"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "root.project_index",
+      "path": "PROJECT_INDEX.md",
+      "title": "Project Index",
+      "type": "project_context",
+      "status": "active",
+      "tags": [
+        "index",
+        "routing"
+      ],
+      "domain": [
+        "ai"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "root.readme",
+      "path": "README.md",
+      "title": "AEG Context Brain",
+      "type": "project_context",
+      "status": "active",
+      "tags": [
+        "context-brain",
+        "mcp",
+        "markdown"
+      ],
+      "domain": [
+        "ai"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "root.routing_rules",
+      "path": "ROUTING_RULES.md",
+      "title": "Routing Rules",
+      "type": "project_context",
+      "status": "active",
+      "tags": [
+        "routing",
+        "retrieval"
+      ],
+      "domain": [
+        "ai"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "adr.0001.context_brain_architecture",
+      "path": "adr/ADR-0001-context-brain-architecture.md",
+      "title": "ADR-0001 Context Brain Architecture",
+      "type": "adr",
+      "status": "active",
+      "tags": [
+        "adr",
+        "context-brain"
+      ],
+      "domain": [
+        "ai"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "adr.0002.markdown_graph_storage",
+      "path": "adr/ADR-0002-markdown-graph-storage.md",
+      "title": "ADR-0002 Markdown Graph Storage",
+      "type": "adr",
+      "status": "active",
+      "tags": [
+        "adr",
+        "markdown",
+        "graph"
+      ],
+      "domain": [
+        "ai"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "adr.0003.mcp_connector",
+      "path": "adr/ADR-0003-mcp-connector.md",
+      "title": "ADR-0003 MCP Connector",
+      "type": "adr",
+      "status": "active",
+      "tags": [
+        "adr",
+        "mcp"
+      ],
+      "domain": [
+        "ai"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "adr.index",
+      "path": "adr/INDEX.md",
+      "title": "ADR Index",
+      "type": "adr",
+      "status": "active",
+      "tags": [
+        "adr",
+        "index"
+      ],
+      "domain": [
+        "ai"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "conversation.2026_05_30.context_brain_design",
+      "path": "conversation_summaries/2026-05-30-context-brain-design.md",
+      "title": "2026-05-30 Context Brain Design",
+      "type": "conversation_summary",
+      "status": "active",
+      "tags": [
+        "context-brain",
+        "design"
+      ],
+      "domain": [
+        "ai"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "conversation_summaries.index",
+      "path": "conversation_summaries/INDEX.md",
+      "title": "Conversation Summaries Index",
+      "type": "conversation_summary",
+      "status": "active",
+      "tags": [
+        "conversation-summaries",
+        "index"
+      ],
+      "domain": [
+        "ai"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "domains.ai.index",
+      "path": "domains/ai/INDEX.md",
+      "title": "AI Index",
+      "type": "domain_doc",
+      "status": "active",
+      "tags": [
+        "ai",
+        "index"
+      ],
+      "domain": [
+        "ai"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "domains.ai.agent_workflows",
+      "path": "domains/ai/agent_workflows.md",
+      "title": "Agent Workflows",
+      "type": "domain_doc",
+      "status": "active",
+      "tags": [
+        "ai",
+        "agents",
+        "workflows"
+      ],
+      "domain": [
+        "ai"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "domains.ai.ai_context_strategy",
+      "path": "domains/ai/ai_context_strategy.md",
+      "title": "AI Context Strategy",
+      "type": "domain_doc",
+      "status": "active",
+      "tags": [
+        "ai",
+        "context",
+        "retrieval"
+      ],
+      "domain": [
+        "ai"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "domains.ai.prompt_architecture",
+      "path": "domains/ai/prompt_architecture.md",
+      "title": "Prompt Architecture",
+      "type": "domain_doc",
+      "status": "active",
+      "tags": [
+        "ai",
+        "prompts"
+      ],
+      "domain": [
+        "ai"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "domains.backend.index",
+      "path": "domains/backend/INDEX.md",
+      "title": "Backend Index",
+      "type": "domain_doc",
+      "status": "active",
+      "tags": [
+        "backend",
+        "index"
+      ],
+      "domain": [
+        "backend"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "domains.backend.api_contracts",
+      "path": "domains/backend/api_contracts.md",
+      "title": "API Contracts",
+      "type": "domain_doc",
+      "status": "planned",
+      "tags": [
+        "backend",
+        "api",
+        "contracts"
+      ],
+      "domain": [
+        "backend"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "domains.backend.backend_architecture",
+      "path": "domains/backend/backend_architecture.md",
+      "title": "Backend Architecture",
+      "type": "domain_doc",
+      "status": "draft",
+      "tags": [
+        "backend",
+        "architecture"
+      ],
+      "domain": [
+        "backend"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "domains.backend.bff_strategy",
+      "path": "domains/backend/bff_strategy.md",
+      "title": "BFF Strategy",
+      "type": "domain_doc",
+      "status": "planned",
+      "tags": [
+        "backend",
+        "bff"
+      ],
+      "domain": [
+        "backend",
+        "web",
+        "flutter"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "domains.backend.rbac_permissions",
+      "path": "domains/backend/rbac_permissions.md",
+      "title": "RBAC Permissions",
+      "type": "domain_doc",
+      "status": "planned",
+      "tags": [
+        "backend",
+        "rbac",
+        "permissions"
+      ],
+      "domain": [
+        "backend"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "domains.backend.realtime_architecture",
+      "path": "domains/backend/realtime_architecture.md",
+      "title": "Realtime Architecture",
+      "type": "domain_doc",
+      "status": "planned",
+      "tags": [
+        "backend",
+        "realtime"
+      ],
+      "domain": [
+        "backend",
+        "realtime"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "domains.backend.security_architecture",
+      "path": "domains/backend/security_architecture.md",
+      "title": "Security Architecture",
+      "type": "domain_doc",
+      "status": "planned",
+      "tags": [
+        "backend",
+        "security"
+      ],
+      "domain": [
+        "backend"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "domains.flutter.index",
+      "path": "domains/flutter/INDEX.md",
+      "title": "Flutter Index",
+      "type": "domain_doc",
+      "status": "active",
+      "tags": [
+        "flutter",
+        "index"
+      ],
+      "domain": [
+        "flutter"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "domains.flutter.cache_architecture",
+      "path": "domains/flutter/cache_architecture.md",
+      "title": "Cache Architecture",
+      "type": "domain_doc",
+      "status": "planned",
+      "tags": [
+        "flutter",
+        "cache"
+      ],
+      "domain": [
+        "flutter"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "domains.flutter.media_architecture",
+      "path": "domains/flutter/media_architecture.md",
+      "title": "Media Architecture",
+      "type": "domain_doc",
+      "status": "draft",
+      "tags": [
+        "flutter",
+        "media"
+      ],
+      "domain": [
+        "flutter"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "domains.flutter.notification_architecture",
+      "path": "domains/flutter/notification_architecture.md",
+      "title": "Notification Architecture",
+      "type": "domain_doc",
+      "status": "planned",
+      "tags": [
+        "flutter",
+        "notifications"
+      ],
+      "domain": [
+        "flutter"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "domains.flutter.platform_architecture",
+      "path": "domains/flutter/platform_architecture.md",
+      "title": "Flutter Platform Architecture",
+      "type": "domain_doc",
+      "status": "draft",
+      "tags": [
+        "flutter",
+        "platform"
+      ],
+      "domain": [
+        "flutter"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "domains.flutter.routing_architecture",
+      "path": "domains/flutter/routing_architecture.md",
+      "title": "Routing Architecture",
+      "type": "domain_doc",
+      "status": "draft",
+      "tags": [
+        "flutter",
+        "routing"
+      ],
+      "domain": [
+        "flutter"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "domains.web.index",
+      "path": "domains/web/INDEX.md",
+      "title": "Web Index",
+      "type": "domain_doc",
+      "status": "active",
+      "tags": [
+        "web",
+        "index"
+      ],
+      "domain": [
+        "web"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "domains.web.admin_panel_architecture",
+      "path": "domains/web/admin_panel_architecture.md",
+      "title": "Admin Panel Architecture",
+      "type": "domain_doc",
+      "status": "draft",
+      "tags": [
+        "web",
+        "admin"
+      ],
+      "domain": [
+        "web"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "domains.web.auth_session",
+      "path": "domains/web/auth_session.md",
+      "title": "Auth Session",
+      "type": "domain_doc",
+      "status": "draft",
+      "tags": [
+        "web",
+        "auth",
+        "session"
+      ],
+      "domain": [
+        "web"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "domains.web.frontend_architecture",
+      "path": "domains/web/frontend_architecture.md",
+      "title": "Frontend Architecture",
+      "type": "domain_doc",
+      "status": "draft",
+      "tags": [
+        "web",
+        "frontend"
+      ],
+      "domain": [
+        "web"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "domains.web.ssr_csr_strategy",
+      "path": "domains/web/ssr_csr_strategy.md",
+      "title": "SSR CSR Strategy",
+      "type": "domain_doc",
+      "status": "draft",
+      "tags": [
+        "web",
+        "ssr",
+        "csr"
+      ],
+      "domain": [
+        "web"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "examples.conversation",
+      "path": "examples/conversation.md",
+      "title": "Context Brain Follow-up",
+      "type": "conversation_summary",
+      "status": "draft",
+      "tags": [
+        "example",
+        "ingestion"
+      ],
+      "domain": [
+        "ai"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "examples.generated_patch",
+      "path": "examples/example-generated-patch.md",
+      "title": "example-generated-patch",
+      "type": "conversation_summary",
+      "status": "draft",
+      "tags": [
+        "example",
+        "patch"
+      ],
+      "domain": [
+        "ai"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "implementation_plans.index",
+      "path": "implementation_plans/INDEX.md",
+      "title": "Implementation Plans Index",
+      "type": "implementation_plan",
+      "status": "active",
+      "tags": [
+        "implementation-plans",
+        "index"
+      ],
+      "domain": [
+        "backend",
+        "flutter",
+        "web"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "impl.e2ee",
+      "path": "implementation_plans/e2ee.md",
+      "title": "E2EE",
+      "type": "implementation_plan",
+      "status": "planned",
+      "tags": [
+        "e2ee",
+        "security"
+      ],
+      "domain": [
+        "backend",
+        "flutter",
+        "web"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "impl.global_cache_invalidation",
+      "path": "implementation_plans/global_cache_invalidation.md",
+      "title": "Global Cache Invalidation",
+      "type": "implementation_plan",
+      "status": "planned",
+      "tags": [
+        "cache",
+        "invalidation",
+        "realtime",
+        "backend-driven"
+      ],
+      "domain": [
+        "backend",
+        "flutter",
+        "realtime"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "impl.notification_replies",
+      "path": "implementation_plans/notification_replies.md",
+      "title": "Notification Replies",
+      "type": "implementation_plan",
+      "status": "planned",
+      "tags": [
+        "notifications",
+        "replies"
+      ],
+      "domain": [
+        "flutter",
+        "backend"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "impl.offline_outbox",
+      "path": "implementation_plans/offline_outbox.md",
+      "title": "Offline Outbox",
+      "type": "implementation_plan",
+      "status": "planned",
+      "tags": [
+        "offline",
+        "outbox"
+      ],
+      "domain": [
+        "flutter",
+        "backend"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "impl.release_notes_system",
+      "path": "implementation_plans/release_notes_system.md",
+      "title": "Release Notes System",
+      "type": "implementation_plan",
+      "status": "planned",
+      "tags": [
+        "release-notes",
+        "product"
+      ],
+      "domain": [
+        "backend",
+        "web",
+        "flutter"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "impl.web_rtc_calling",
+      "path": "implementation_plans/web_rtc_calling.md",
+      "title": "Web RTC Calling",
+      "type": "implementation_plan",
+      "status": "planned",
+      "tags": [
+        "webrtc",
+        "calling"
+      ],
+      "domain": [
+        "backend",
+        "flutter",
+        "web"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "memory.architecture_principles",
+      "path": "memory/architecture_principles.md",
+      "title": "Architecture Principles",
+      "type": "memory",
+      "status": "active",
+      "tags": [
+        "principles",
+        "architecture"
+      ],
+      "domain": [
+        "ai",
+        "backend",
+        "flutter",
+        "web"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "memory.assistant_behavior",
+      "path": "memory/assistant_behavior.md",
+      "title": "Assistant Behavior",
+      "type": "memory",
+      "status": "active",
+      "tags": [
+        "assistant",
+        "behavior"
+      ],
+      "domain": [
+        "ai"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "memory.coding_style",
+      "path": "memory/coding_style.md",
+      "title": "Coding Style",
+      "type": "memory",
+      "status": "active",
+      "tags": [
+        "coding-style",
+        "typescript"
+      ],
+      "domain": [
+        "ai"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "memory.user_preferences",
+      "path": "memory/user_preferences.md",
+      "title": "User Preferences",
+      "type": "memory",
+      "status": "active",
+      "tags": [
+        "preferences",
+        "stable-context"
+      ],
+      "domain": [
+        "ai"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "projects.social_app.index",
+      "path": "projects/social_app/INDEX.md",
+      "title": "Social App Index",
+      "type": "project_context",
+      "status": "active",
+      "tags": [
+        "social-app",
+        "index"
+      ],
+      "domain": [
+        "product"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "projects.social_app.api_context",
+      "path": "projects/social_app/api_context.md",
+      "title": "API Context",
+      "type": "project_context",
+      "status": "draft",
+      "tags": [
+        "social-app",
+        "api"
+      ],
+      "domain": [
+        "backend"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "projects.social_app.old_app_behavior",
+      "path": "projects/social_app/old_app_behavior.md",
+      "title": "Old App Behavior",
+      "type": "project_context",
+      "status": "draft",
+      "tags": [
+        "social-app",
+        "legacy-behavior"
+      ],
+      "domain": [
+        "product"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "projects.social_app.product_context",
+      "path": "projects/social_app/product_context.md",
+      "title": "Product Context",
+      "type": "project_context",
+      "status": "draft",
+      "tags": [
+        "social-app",
+        "product"
+      ],
+      "domain": [
+        "product"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "projects.social_app.ui_context",
+      "path": "projects/social_app/ui_context.md",
+      "title": "UI Context",
+      "type": "project_context",
+      "status": "draft",
+      "tags": [
+        "social-app",
+        "ui"
+      ],
+      "domain": [
+        "flutter",
+        "web"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "prompts.chatgpt_project_instructions",
+      "path": "prompts/chatgpt_project_instructions.md",
+      "title": "ChatGPT Project Instructions",
+      "type": "prompt",
+      "status": "active",
+      "tags": [
+        "chatgpt",
+        "project-instructions"
+      ],
+      "domain": [
+        "ai"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "prompts.claude_build_prompts",
+      "path": "prompts/claude_build_prompts.md",
+      "title": "Claude Build Prompts",
+      "type": "prompt",
+      "status": "active",
+      "tags": [
+        "claude",
+        "build-prompts"
+      ],
+      "domain": [
+        "ai"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "prompts.cursor_rules",
+      "path": "prompts/cursor_rules.md",
+      "title": "Cursor Rules",
+      "type": "prompt",
+      "status": "active",
+      "tags": [
+        "cursor",
+        "codegen"
+      ],
+      "domain": [
+        "ai"
+      ],
+      "last_reviewed": "2026-05-30"
+    },
+    {
+      "id": "state_diagrams.index",
+      "path": "state_diagrams/INDEX.md",
+      "title": "State Diagrams Index",
+      "type": "state_diagram",
+      "status": "active",
+      "tags": [
+        "state-diagrams",
+        "index"
+      ],
+      "domain": [
+        "ai"
+      ],
+      "last_reviewed": "2026-05-30"
+    }
+  ],
+  "edges": [
+    {
+      "from": "root.graph_index",
+      "to": "root.project_index",
+      "kind": "related",
+      "path": "PROJECT_INDEX.md"
+    },
+    {
+      "from": "root.project_index",
+      "to": "root.routing_rules",
+      "kind": "related",
+      "path": "ROUTING_RULES.md"
+    },
+    {
+      "from": "root.project_index",
+      "to": "root.graph_index",
+      "kind": "related",
+      "path": "GRAPH_INDEX.md"
+    },
+    {
+      "from": "root.project_index",
+      "to": "memory.architecture_principles",
+      "kind": "related",
+      "path": "memory/architecture_principles.md"
+    },
+    {
+      "from": "root.readme",
+      "to": "root.project_index",
+      "kind": "related",
+      "path": "PROJECT_INDEX.md"
+    },
+    {
+      "from": "root.readme",
+      "to": "root.routing_rules",
+      "kind": "related",
+      "path": "ROUTING_RULES.md"
+    },
+    {
+      "from": "root.readme",
+      "to": "adr.0001.context_brain_architecture",
+      "kind": "related",
+      "path": "adr/ADR-0001-context-brain-architecture.md"
+    },
+    {
+      "from": "root.routing_rules",
+      "to": "root.project_index",
+      "kind": "related",
+      "path": "PROJECT_INDEX.md"
+    },
+    {
+      "from": "root.routing_rules",
+      "to": "memory.architecture_principles",
+      "kind": "related",
+      "path": "memory/architecture_principles.md"
+    },
+    {
+      "from": "adr.0001.context_brain_architecture",
+      "to": "root.readme",
+      "kind": "related",
+      "path": "README.md"
+    },
+    {
+      "from": "adr.0001.context_brain_architecture",
+      "to": "memory.architecture_principles",
+      "kind": "related",
+      "path": "memory/architecture_principles.md"
+    },
+    {
+      "from": "adr.0001.context_brain_architecture",
+      "to": "domains.ai.ai_context_strategy",
+      "kind": "related",
+      "path": "domains/ai/ai_context_strategy.md"
+    },
+    {
+      "from": "adr.0002.markdown_graph_storage",
+      "to": "root.graph_index",
+      "kind": "related",
+      "path": "GRAPH_INDEX.md"
+    },
+    {
+      "from": "adr.0002.markdown_graph_storage",
+      "to": "schemas/graph.schema.json",
+      "kind": "related",
+      "path": "schemas/graph.schema.json"
+    },
+    {
+      "from": "adr.0002.markdown_graph_storage",
+      "to": "adr.0001.context_brain_architecture",
+      "kind": "depends_on",
+      "path": "adr/ADR-0001-context-brain-architecture.md"
+    },
+    {
+      "from": "adr.0003.mcp_connector",
+      "to": "domains.ai.agent_workflows",
+      "kind": "related",
+      "path": "domains/ai/agent_workflows.md"
+    },
+    {
+      "from": "adr.0003.mcp_connector",
+      "to": "prompts.chatgpt_project_instructions",
+      "kind": "related",
+      "path": "prompts/chatgpt_project_instructions.md"
+    },
+    {
+      "from": "adr.0003.mcp_connector",
+      "to": "adr.0001.context_brain_architecture",
+      "kind": "depends_on",
+      "path": "adr/ADR-0001-context-brain-architecture.md"
+    },
+    {
+      "from": "adr.index",
+      "to": "adr.0001.context_brain_architecture",
+      "kind": "related",
+      "path": "adr/ADR-0001-context-brain-architecture.md"
+    },
+    {
+      "from": "adr.index",
+      "to": "adr.0002.markdown_graph_storage",
+      "kind": "related",
+      "path": "adr/ADR-0002-markdown-graph-storage.md"
+    },
+    {
+      "from": "adr.index",
+      "to": "adr.0003.mcp_connector",
+      "kind": "related",
+      "path": "adr/ADR-0003-mcp-connector.md"
+    },
+    {
+      "from": "adr.index",
+      "to": "memory.architecture_principles",
+      "kind": "depends_on",
+      "path": "memory/architecture_principles.md"
+    },
+    {
+      "from": "conversation.2026_05_30.context_brain_design",
+      "to": "root.readme",
+      "kind": "related",
+      "path": "README.md"
+    },
+    {
+      "from": "conversation.2026_05_30.context_brain_design",
+      "to": "adr.0001.context_brain_architecture",
+      "kind": "related",
+      "path": "adr/ADR-0001-context-brain-architecture.md"
+    },
+    {
+      "from": "conversation.2026_05_30.context_brain_design",
+      "to": "domains.ai.ai_context_strategy",
+      "kind": "related",
+      "path": "domains/ai/ai_context_strategy.md"
+    },
+    {
+      "from": "conversation_summaries.index",
+      "to": "conversation.2026_05_30.context_brain_design",
+      "kind": "related",
+      "path": "conversation_summaries/2026-05-30-context-brain-design.md"
+    },
+    {
+      "from": "conversation_summaries.index",
+      "to": "memory.architecture_principles",
+      "kind": "depends_on",
+      "path": "memory/architecture_principles.md"
+    },
+    {
+      "from": "domains.ai.index",
+      "to": "domains.ai.ai_context_strategy",
+      "kind": "related",
+      "path": "domains/ai/ai_context_strategy.md"
+    },
+    {
+      "from": "domains.ai.index",
+      "to": "domains.ai.prompt_architecture",
+      "kind": "related",
+      "path": "domains/ai/prompt_architecture.md"
+    },
+    {
+      "from": "domains.ai.index",
+      "to": "domains.ai.agent_workflows",
+      "kind": "related",
+      "path": "domains/ai/agent_workflows.md"
+    },
+    {
+      "from": "domains.ai.index",
+      "to": "memory.architecture_principles",
+      "kind": "depends_on",
+      "path": "memory/architecture_principles.md"
+    },
+    {
+      "from": "domains.ai.agent_workflows",
+      "to": "domains.ai.index",
+      "kind": "related",
+      "path": "domains/ai/INDEX.md"
+    },
+    {
+      "from": "domains.ai.agent_workflows",
+      "to": "state_diagrams/context_capture_flow.mmd",
+      "kind": "related",
+      "path": "state_diagrams/context_capture_flow.mmd"
+    },
+    {
+      "from": "domains.ai.agent_workflows",
+      "to": "state_diagrams/retrieval_flow.mmd",
+      "kind": "related",
+      "path": "state_diagrams/retrieval_flow.mmd"
+    },
+    {
+      "from": "domains.ai.agent_workflows",
+      "to": "state_diagrams/update_approval_flow.mmd",
+      "kind": "related",
+      "path": "state_diagrams/update_approval_flow.mmd"
+    },
+    {
+      "from": "domains.ai.agent_workflows",
+      "to": "domains.ai.ai_context_strategy",
+      "kind": "depends_on",
+      "path": "domains/ai/ai_context_strategy.md"
+    },
+    {
+      "from": "domains.ai.ai_context_strategy",
+      "to": "domains.ai.index",
+      "kind": "related",
+      "path": "domains/ai/INDEX.md"
+    },
+    {
+      "from": "domains.ai.ai_context_strategy",
+      "to": "root.project_index",
+      "kind": "related",
+      "path": "PROJECT_INDEX.md"
+    },
+    {
+      "from": "domains.ai.ai_context_strategy",
+      "to": "root.routing_rules",
+      "kind": "related",
+      "path": "ROUTING_RULES.md"
+    },
+    {
+      "from": "domains.ai.ai_context_strategy",
+      "to": "memory.architecture_principles",
+      "kind": "depends_on",
+      "path": "memory/architecture_principles.md"
+    },
+    {
+      "from": "domains.ai.prompt_architecture",
+      "to": "domains.ai.index",
+      "kind": "related",
+      "path": "domains/ai/INDEX.md"
+    },
+    {
+      "from": "domains.ai.prompt_architecture",
+      "to": "prompts.claude_build_prompts",
+      "kind": "related",
+      "path": "prompts/claude_build_prompts.md"
+    },
+    {
+      "from": "domains.ai.prompt_architecture",
+      "to": "prompts.chatgpt_project_instructions",
+      "kind": "related",
+      "path": "prompts/chatgpt_project_instructions.md"
+    },
+    {
+      "from": "domains.ai.prompt_architecture",
+      "to": "domains.ai.ai_context_strategy",
+      "kind": "depends_on",
+      "path": "domains/ai/ai_context_strategy.md"
+    },
+    {
+      "from": "domains.backend.index",
+      "to": "domains.backend.backend_architecture",
+      "kind": "related",
+      "path": "domains/backend/backend_architecture.md"
+    },
+    {
+      "from": "domains.backend.index",
+      "to": "domains.backend.rbac_permissions",
+      "kind": "related",
+      "path": "domains/backend/rbac_permissions.md"
+    },
+    {
+      "from": "domains.backend.index",
+      "to": "domains.backend.bff_strategy",
+      "kind": "related",
+      "path": "domains/backend/bff_strategy.md"
+    },
+    {
+      "from": "domains.backend.index",
+      "to": "domains.backend.security_architecture",
+      "kind": "related",
+      "path": "domains/backend/security_architecture.md"
+    },
+    {
+      "from": "domains.backend.index",
+      "to": "domains.backend.api_contracts",
+      "kind": "related",
+      "path": "domains/backend/api_contracts.md"
+    },
+    {
+      "from": "domains.backend.index",
+      "to": "domains.backend.realtime_architecture",
+      "kind": "related",
+      "path": "domains/backend/realtime_architecture.md"
+    },
+    {
+      "from": "domains.backend.index",
+      "to": "memory.architecture_principles",
+      "kind": "depends_on",
+      "path": "memory/architecture_principles.md"
+    },
+    {
+      "from": "domains.backend.api_contracts",
+      "to": "domains.backend.index",
+      "kind": "related",
+      "path": "domains/backend/INDEX.md"
+    },
+    {
+      "from": "domains.backend.api_contracts",
+      "to": "projects.social_app.api_context",
+      "kind": "related",
+      "path": "projects/social_app/api_context.md"
+    },
+    {
+      "from": "domains.backend.api_contracts",
+      "to": "domains.backend.backend_architecture",
+      "kind": "depends_on",
+      "path": "domains/backend/backend_architecture.md"
+    },
+    {
+      "from": "domains.backend.backend_architecture",
+      "to": "domains.backend.index",
+      "kind": "related",
+      "path": "domains/backend/INDEX.md"
+    },
+    {
+      "from": "domains.backend.backend_architecture",
+      "to": "domains.backend.api_contracts",
+      "kind": "related",
+      "path": "domains/backend/api_contracts.md"
+    },
+    {
+      "from": "domains.backend.backend_architecture",
+      "to": "memory.architecture_principles",
+      "kind": "depends_on",
+      "path": "memory/architecture_principles.md"
+    },
+    {
+      "from": "domains.backend.bff_strategy",
+      "to": "domains.backend.index",
+      "kind": "related",
+      "path": "domains/backend/INDEX.md"
+    },
+    {
+      "from": "domains.backend.bff_strategy",
+      "to": "domains.web.frontend_architecture",
+      "kind": "related",
+      "path": "domains/web/frontend_architecture.md"
+    },
+    {
+      "from": "domains.backend.bff_strategy",
+      "to": "domains.backend.api_contracts",
+      "kind": "depends_on",
+      "path": "domains/backend/api_contracts.md"
+    },
+    {
+      "from": "domains.backend.rbac_permissions",
+      "to": "domains.backend.index",
+      "kind": "related",
+      "path": "domains/backend/INDEX.md"
+    },
+    {
+      "from": "domains.backend.rbac_permissions",
+      "to": "domains.backend.security_architecture",
+      "kind": "related",
+      "path": "domains/backend/security_architecture.md"
+    },
+    {
+      "from": "domains.backend.realtime_architecture",
+      "to": "domains.backend.index",
+      "kind": "related",
+      "path": "domains/backend/INDEX.md"
+    },
+    {
+      "from": "domains.backend.realtime_architecture",
+      "to": "impl.global_cache_invalidation",
+      "kind": "related",
+      "path": "implementation_plans/global_cache_invalidation.md"
+    },
+    {
+      "from": "domains.backend.realtime_architecture",
+      "to": "domains.backend.api_contracts",
+      "kind": "depends_on",
+      "path": "domains/backend/api_contracts.md"
+    },
+    {
+      "from": "domains.backend.security_architecture",
+      "to": "domains.backend.index",
+      "kind": "related",
+      "path": "domains/backend/INDEX.md"
+    },
+    {
+      "from": "domains.backend.security_architecture",
+      "to": "domains.backend.rbac_permissions",
+      "kind": "related",
+      "path": "domains/backend/rbac_permissions.md"
+    },
+    {
+      "from": "domains.flutter.index",
+      "to": "domains.flutter.platform_architecture",
+      "kind": "related",
+      "path": "domains/flutter/platform_architecture.md"
+    },
+    {
+      "from": "domains.flutter.index",
+      "to": "domains.flutter.notification_architecture",
+      "kind": "related",
+      "path": "domains/flutter/notification_architecture.md"
+    },
+    {
+      "from": "domains.flutter.index",
+      "to": "domains.flutter.cache_architecture",
+      "kind": "related",
+      "path": "domains/flutter/cache_architecture.md"
+    },
+    {
+      "from": "domains.flutter.index",
+      "to": "domains.flutter.media_architecture",
+      "kind": "related",
+      "path": "domains/flutter/media_architecture.md"
+    },
+    {
+      "from": "domains.flutter.index",
+      "to": "domains.flutter.routing_architecture",
+      "kind": "related",
+      "path": "domains/flutter/routing_architecture.md"
+    },
+    {
+      "from": "domains.flutter.index",
+      "to": "memory.architecture_principles",
+      "kind": "depends_on",
+      "path": "memory/architecture_principles.md"
+    },
+    {
+      "from": "domains.flutter.cache_architecture",
+      "to": "domains.flutter.index",
+      "kind": "related",
+      "path": "domains/flutter/INDEX.md"
+    },
+    {
+      "from": "domains.flutter.cache_architecture",
+      "to": "impl.global_cache_invalidation",
+      "kind": "related",
+      "path": "implementation_plans/global_cache_invalidation.md"
+    },
+    {
+      "from": "domains.flutter.cache_architecture",
+      "to": "domains.backend.api_contracts",
+      "kind": "depends_on",
+      "path": "domains/backend/api_contracts.md"
+    },
+    {
+      "from": "domains.flutter.media_architecture",
+      "to": "domains.flutter.index",
+      "kind": "related",
+      "path": "domains/flutter/INDEX.md"
+    },
+    {
+      "from": "domains.flutter.notification_architecture",
+      "to": "domains.flutter.index",
+      "kind": "related",
+      "path": "domains/flutter/INDEX.md"
+    },
+    {
+      "from": "domains.flutter.notification_architecture",
+      "to": "impl.notification_replies",
+      "kind": "related",
+      "path": "implementation_plans/notification_replies.md"
+    },
+    {
+      "from": "domains.flutter.notification_architecture",
+      "to": "domains.backend.realtime_architecture",
+      "kind": "depends_on",
+      "path": "domains/backend/realtime_architecture.md"
+    },
+    {
+      "from": "domains.flutter.platform_architecture",
+      "to": "domains.flutter.index",
+      "kind": "related",
+      "path": "domains/flutter/INDEX.md"
+    },
+    {
+      "from": "domains.flutter.platform_architecture",
+      "to": "prompts.cursor_rules",
+      "kind": "related",
+      "path": "prompts/cursor_rules.md"
+    },
+    {
+      "from": "domains.flutter.platform_architecture",
+      "to": "memory.architecture_principles",
+      "kind": "depends_on",
+      "path": "memory/architecture_principles.md"
+    },
+    {
+      "from": "domains.flutter.routing_architecture",
+      "to": "domains.flutter.index",
+      "kind": "related",
+      "path": "domains/flutter/INDEX.md"
+    },
+    {
+      "from": "domains.flutter.routing_architecture",
+      "to": "domains.flutter.notification_architecture",
+      "kind": "related",
+      "path": "domains/flutter/notification_architecture.md"
+    },
+    {
+      "from": "domains.web.index",
+      "to": "domains.web.frontend_architecture",
+      "kind": "related",
+      "path": "domains/web/frontend_architecture.md"
+    },
+    {
+      "from": "domains.web.index",
+      "to": "domains.web.admin_panel_architecture",
+      "kind": "related",
+      "path": "domains/web/admin_panel_architecture.md"
+    },
+    {
+      "from": "domains.web.index",
+      "to": "domains.web.ssr_csr_strategy",
+      "kind": "related",
+      "path": "domains/web/ssr_csr_strategy.md"
+    },
+    {
+      "from": "domains.web.index",
+      "to": "domains.web.auth_session",
+      "kind": "related",
+      "path": "domains/web/auth_session.md"
+    },
+    {
+      "from": "domains.web.index",
+      "to": "memory.architecture_principles",
+      "kind": "depends_on",
+      "path": "memory/architecture_principles.md"
+    },
+    {
+      "from": "domains.web.admin_panel_architecture",
+      "to": "domains.web.index",
+      "kind": "related",
+      "path": "domains/web/INDEX.md"
+    },
+    {
+      "from": "domains.web.admin_panel_architecture",
+      "to": "domains.backend.rbac_permissions",
+      "kind": "related",
+      "path": "domains/backend/rbac_permissions.md"
+    },
+    {
+      "from": "domains.web.admin_panel_architecture",
+      "to": "domains.backend.api_contracts",
+      "kind": "depends_on",
+      "path": "domains/backend/api_contracts.md"
+    },
+    {
+      "from": "domains.web.auth_session",
+      "to": "domains.web.index",
+      "kind": "related",
+      "path": "domains/web/INDEX.md"
+    },
+    {
+      "from": "domains.web.auth_session",
+      "to": "domains.backend.security_architecture",
+      "kind": "related",
+      "path": "domains/backend/security_architecture.md"
+    },
+    {
+      "from": "domains.web.auth_session",
+      "to": "domains.backend.api_contracts",
+      "kind": "depends_on",
+      "path": "domains/backend/api_contracts.md"
+    },
+    {
+      "from": "domains.web.frontend_architecture",
+      "to": "domains.web.index",
+      "kind": "related",
+      "path": "domains/web/INDEX.md"
+    },
+    {
+      "from": "domains.web.frontend_architecture",
+      "to": "projects.social_app.ui_context",
+      "kind": "related",
+      "path": "projects/social_app/ui_context.md"
+    },
+    {
+      "from": "domains.web.frontend_architecture",
+      "to": "memory.architecture_principles",
+      "kind": "depends_on",
+      "path": "memory/architecture_principles.md"
+    },
+    {
+      "from": "domains.web.ssr_csr_strategy",
+      "to": "domains.web.index",
+      "kind": "related",
+      "path": "domains/web/INDEX.md"
+    },
+    {
+      "from": "examples.conversation",
+      "to": "conversation_summaries.index",
+      "kind": "related",
+      "path": "conversation_summaries/INDEX.md"
+    },
+    {
+      "from": "examples.generated_patch",
+      "to": "examples.conversation",
+      "kind": "related",
+      "path": "examples/conversation.md"
+    },
+    {
+      "from": "implementation_plans.index",
+      "to": "impl.global_cache_invalidation",
+      "kind": "related",
+      "path": "implementation_plans/global_cache_invalidation.md"
+    },
+    {
+      "from": "implementation_plans.index",
+      "to": "impl.e2ee",
+      "kind": "related",
+      "path": "implementation_plans/e2ee.md"
+    },
+    {
+      "from": "implementation_plans.index",
+      "to": "impl.web_rtc_calling",
+      "kind": "related",
+      "path": "implementation_plans/web_rtc_calling.md"
+    },
+    {
+      "from": "implementation_plans.index",
+      "to": "impl.notification_replies",
+      "kind": "related",
+      "path": "implementation_plans/notification_replies.md"
+    },
+    {
+      "from": "implementation_plans.index",
+      "to": "impl.release_notes_system",
+      "kind": "related",
+      "path": "implementation_plans/release_notes_system.md"
+    },
+    {
+      "from": "implementation_plans.index",
+      "to": "impl.offline_outbox",
+      "kind": "related",
+      "path": "implementation_plans/offline_outbox.md"
+    },
+    {
+      "from": "implementation_plans.index",
+      "to": "memory.architecture_principles",
+      "kind": "depends_on",
+      "path": "memory/architecture_principles.md"
+    },
+    {
+      "from": "impl.e2ee",
+      "to": "domains.backend.security_architecture",
+      "kind": "related",
+      "path": "domains/backend/security_architecture.md"
+    },
+    {
+      "from": "impl.e2ee",
+      "to": "domains.backend.api_contracts",
+      "kind": "depends_on",
+      "path": "domains/backend/api_contracts.md"
+    },
+    {
+      "from": "impl.global_cache_invalidation",
+      "to": "domains.flutter.cache_architecture",
+      "kind": "related",
+      "path": "domains/flutter/cache_architecture.md"
+    },
+    {
+      "from": "impl.global_cache_invalidation",
+      "to": "domains.backend.api_contracts",
+      "kind": "related",
+      "path": "domains/backend/api_contracts.md"
+    },
+    {
+      "from": "impl.global_cache_invalidation",
+      "to": "domains.backend.realtime_architecture",
+      "kind": "related",
+      "path": "domains/backend/realtime_architecture.md"
+    },
+    {
+      "from": "impl.global_cache_invalidation",
+      "to": "domains.backend.rbac_permissions",
+      "kind": "depends_on",
+      "path": "domains/backend/rbac_permissions.md"
+    },
+    {
+      "from": "impl.notification_replies",
+      "to": "domains.flutter.notification_architecture",
+      "kind": "related",
+      "path": "domains/flutter/notification_architecture.md"
+    },
+    {
+      "from": "impl.notification_replies",
+      "to": "domains.backend.realtime_architecture",
+      "kind": "related",
+      "path": "domains/backend/realtime_architecture.md"
+    },
+    {
+      "from": "impl.notification_replies",
+      "to": "domains.backend.api_contracts",
+      "kind": "depends_on",
+      "path": "domains/backend/api_contracts.md"
+    },
+    {
+      "from": "impl.offline_outbox",
+      "to": "domains.flutter.cache_architecture",
+      "kind": "related",
+      "path": "domains/flutter/cache_architecture.md"
+    },
+    {
+      "from": "impl.offline_outbox",
+      "to": "domains.backend.api_contracts",
+      "kind": "related",
+      "path": "domains/backend/api_contracts.md"
+    },
+    {
+      "from": "impl.offline_outbox",
+      "to": "impl.global_cache_invalidation",
+      "kind": "depends_on",
+      "path": "implementation_plans/global_cache_invalidation.md"
+    },
+    {
+      "from": "impl.release_notes_system",
+      "to": "projects.social_app.product_context",
+      "kind": "related",
+      "path": "projects/social_app/product_context.md"
+    },
+    {
+      "from": "impl.web_rtc_calling",
+      "to": "domains.backend.realtime_architecture",
+      "kind": "related",
+      "path": "domains/backend/realtime_architecture.md"
+    },
+    {
+      "from": "impl.web_rtc_calling",
+      "to": "domains.backend.security_architecture",
+      "kind": "depends_on",
+      "path": "domains/backend/security_architecture.md"
+    },
+    {
+      "from": "memory.architecture_principles",
+      "to": "domains.ai.ai_context_strategy",
+      "kind": "related",
+      "path": "domains/ai/ai_context_strategy.md"
+    },
+    {
+      "from": "memory.architecture_principles",
+      "to": "adr.0001.context_brain_architecture",
+      "kind": "related",
+      "path": "adr/ADR-0001-context-brain-architecture.md"
+    },
+    {
+      "from": "memory.assistant_behavior",
+      "to": "prompts.chatgpt_project_instructions",
+      "kind": "related",
+      "path": "prompts/chatgpt_project_instructions.md"
+    },
+    {
+      "from": "memory.assistant_behavior",
+      "to": "memory.user_preferences",
+      "kind": "related",
+      "path": "memory/user_preferences.md"
+    },
+    {
+      "from": "memory.assistant_behavior",
+      "to": "memory.architecture_principles",
+      "kind": "depends_on",
+      "path": "memory/architecture_principles.md"
+    },
+    {
+      "from": "memory.coding_style",
+      "to": "prompts.cursor_rules",
+      "kind": "related",
+      "path": "prompts/cursor_rules.md"
+    },
+    {
+      "from": "memory.coding_style",
+      "to": "memory.architecture_principles",
+      "kind": "depends_on",
+      "path": "memory/architecture_principles.md"
+    },
+    {
+      "from": "memory.user_preferences",
+      "to": "memory.assistant_behavior",
+      "kind": "related",
+      "path": "memory/assistant_behavior.md"
+    },
+    {
+      "from": "memory.user_preferences",
+      "to": "memory.coding_style",
+      "kind": "related",
+      "path": "memory/coding_style.md"
+    },
+    {
+      "from": "projects.social_app.index",
+      "to": "projects.social_app.product_context",
+      "kind": "related",
+      "path": "projects/social_app/product_context.md"
+    },
+    {
+      "from": "projects.social_app.index",
+      "to": "projects.social_app.old_app_behavior",
+      "kind": "related",
+      "path": "projects/social_app/old_app_behavior.md"
+    },
+    {
+      "from": "projects.social_app.index",
+      "to": "projects.social_app.api_context",
+      "kind": "related",
+      "path": "projects/social_app/api_context.md"
+    },
+    {
+      "from": "projects.social_app.index",
+      "to": "projects.social_app.ui_context",
+      "kind": "related",
+      "path": "projects/social_app/ui_context.md"
+    },
+    {
+      "from": "projects.social_app.index",
+      "to": "memory.architecture_principles",
+      "kind": "depends_on",
+      "path": "memory/architecture_principles.md"
+    },
+    {
+      "from": "projects.social_app.api_context",
+      "to": "projects.social_app.index",
+      "kind": "related",
+      "path": "projects/social_app/INDEX.md"
+    },
+    {
+      "from": "projects.social_app.api_context",
+      "to": "domains.backend.api_contracts",
+      "kind": "related",
+      "path": "domains/backend/api_contracts.md"
+    },
+    {
+      "from": "projects.social_app.api_context",
+      "to": "domains.backend.backend_architecture",
+      "kind": "depends_on",
+      "path": "domains/backend/backend_architecture.md"
+    },
+    {
+      "from": "projects.social_app.old_app_behavior",
+      "to": "projects.social_app.index",
+      "kind": "related",
+      "path": "projects/social_app/INDEX.md"
+    },
+    {
+      "from": "projects.social_app.product_context",
+      "to": "projects.social_app.index",
+      "kind": "related",
+      "path": "projects/social_app/INDEX.md"
+    },
+    {
+      "from": "projects.social_app.product_context",
+      "to": "impl.release_notes_system",
+      "kind": "related",
+      "path": "implementation_plans/release_notes_system.md"
+    },
+    {
+      "from": "projects.social_app.ui_context",
+      "to": "projects.social_app.index",
+      "kind": "related",
+      "path": "projects/social_app/INDEX.md"
+    },
+    {
+      "from": "projects.social_app.ui_context",
+      "to": "domains.flutter.platform_architecture",
+      "kind": "related",
+      "path": "domains/flutter/platform_architecture.md"
+    },
+    {
+      "from": "projects.social_app.ui_context",
+      "to": "domains.web.frontend_architecture",
+      "kind": "related",
+      "path": "domains/web/frontend_architecture.md"
+    },
+    {
+      "from": "prompts.chatgpt_project_instructions",
+      "to": "domains.ai.ai_context_strategy",
+      "kind": "related",
+      "path": "domains/ai/ai_context_strategy.md"
+    },
+    {
+      "from": "prompts.chatgpt_project_instructions",
+      "to": "memory.assistant_behavior",
+      "kind": "related",
+      "path": "memory/assistant_behavior.md"
+    },
+    {
+      "from": "prompts.claude_build_prompts",
+      "to": "domains.ai.prompt_architecture",
+      "kind": "related",
+      "path": "domains/ai/prompt_architecture.md"
+    },
+    {
+      "from": "prompts.claude_build_prompts",
+      "to": "domains.ai.ai_context_strategy",
+      "kind": "depends_on",
+      "path": "domains/ai/ai_context_strategy.md"
+    },
+    {
+      "from": "prompts.cursor_rules",
+      "to": "memory.coding_style",
+      "kind": "related",
+      "path": "memory/coding_style.md"
+    },
+    {
+      "from": "prompts.cursor_rules",
+      "to": "domains.flutter.platform_architecture",
+      "kind": "related",
+      "path": "domains/flutter/platform_architecture.md"
+    },
+    {
+      "from": "prompts.cursor_rules",
+      "to": "implementation_plans.index",
+      "kind": "related",
+      "path": "implementation_plans/INDEX.md"
+    },
+    {
+      "from": "prompts.cursor_rules",
+      "to": "domains.ai.ai_context_strategy",
+      "kind": "depends_on",
+      "path": "domains/ai/ai_context_strategy.md"
+    },
+    {
+      "from": "state_diagrams.index",
+      "to": "state_diagrams/context_capture_flow.mmd",
+      "kind": "related",
+      "path": "state_diagrams/context_capture_flow.mmd"
+    },
+    {
+      "from": "state_diagrams.index",
+      "to": "state_diagrams/retrieval_flow.mmd",
+      "kind": "related",
+      "path": "state_diagrams/retrieval_flow.mmd"
+    },
+    {
+      "from": "state_diagrams.index",
+      "to": "state_diagrams/update_approval_flow.mmd",
+      "kind": "related",
+      "path": "state_diagrams/update_approval_flow.mmd"
+    },
+    {
+      "from": "state_diagrams.index",
+      "to": "state_diagrams/stale_context_resolution.mmd",
+      "kind": "related",
+      "path": "state_diagrams/stale_context_resolution.mmd"
+    },
+    {
+      "from": "state_diagrams.index",
+      "to": "domains.ai.agent_workflows",
+      "kind": "depends_on",
+      "path": "domains/ai/agent_workflows.md"
+    }
+  ]
+}

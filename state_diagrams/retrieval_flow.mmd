@@ -1,0 +1,25 @@
+stateDiagram-v2
+    [*] --> ReceiveQuestion
+
+    ReceiveQuestion --> DetectIntent
+    DetectIntent --> LoadProjectIndex
+    LoadProjectIndex --> SelectCandidateFolders
+
+    SelectCandidateFolders --> SearchKeywordIndex
+    SelectCandidateFolders --> SearchSemanticIndex
+    SelectCandidateFolders --> FollowGraphLinks
+
+    SearchKeywordIndex --> RankDocuments
+    SearchSemanticIndex --> RankDocuments
+    FollowGraphLinks --> RankDocuments
+
+    RankDocuments --> BuildContextPack
+    BuildContextPack --> CheckFreshness
+
+    CheckFreshness --> UseContext: docs are current enough
+    CheckFreshness --> WarnStaleContext: docs are stale or conflicting
+
+    WarnStaleContext --> UseContext
+    UseContext --> AnswerUser
+    AnswerUser --> SuggestContextUpdate
+    SuggestContextUpdate --> [*]

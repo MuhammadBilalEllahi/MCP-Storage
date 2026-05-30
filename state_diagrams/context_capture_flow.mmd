@@ -1,0 +1,34 @@
+stateDiagram-v2
+    [*] --> Idle
+
+    Idle --> ConversationActive: user discusses architecture/code/product
+    ConversationActive --> ExtractCandidates: user says update context / end of major topic
+
+    ExtractCandidates --> ClassifyKnowledge
+    ClassifyKnowledge --> CheckExistingDocs
+
+    CheckExistingDocs --> NewNodeNeeded: no matching doc exists
+    CheckExistingDocs --> UpdateExistingNode: matching doc exists
+    CheckExistingDocs --> ConflictDetected: new info conflicts with old info
+
+    NewNodeNeeded --> GeneratePatch
+    UpdateExistingNode --> GeneratePatch
+    ConflictDetected --> AskForResolution
+
+    AskForResolution --> GeneratePatch: user chooses source of truth
+    GeneratePatch --> UserReview
+
+    UserReview --> Approved: user approves
+    UserReview --> Rejected: user rejects
+    UserReview --> NeedsEdit: user requests changes
+
+    NeedsEdit --> GeneratePatch
+    Approved --> WriteMarkdown
+    Rejected --> Idle
+
+    WriteMarkdown --> RebuildIndexes
+    RebuildIndexes --> UpdateGraph
+    UpdateGraph --> GitCommit
+    GitCommit --> ContextReady
+
+    ContextReady --> Idle

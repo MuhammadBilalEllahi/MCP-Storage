@@ -1,0 +1,18 @@
+stateDiagram-v2
+    [*] --> ContextLoaded
+    ContextLoaded --> CheckLastReviewed
+    CheckLastReviewed --> Fresh: within review window
+    CheckLastReviewed --> Stale: outside review window
+    ContextLoaded --> CheckConflictMarkers
+    CheckConflictMarkers --> ConflictFound
+    ConflictFound --> AskForResolution
+    Stale --> WarnUser
+    WarnUser --> UseWithCaution
+    Fresh --> UseContext
+    AskForResolution --> UpdateProposal
+    UpdateProposal --> Approved
+    Approved --> ApplyPatch
+    ApplyPatch --> Reindex
+    UseWithCaution --> [*]
+    UseContext --> [*]
+    Reindex --> [*]

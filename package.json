@@ -1,0 +1,31 @@
+{
+  "name": "aeg-context-brain",
+  "version": "0.1.0",
+  "description": "Markdown-first AI context brain with graph indexing, CLI workflows, and an MCP bridge.",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "aeg-brain": "./dist/cli/main.js",
+    "aeg-brain-mcp": "./dist/mcp-server/server.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "validate": "npm run build && node dist/cli/main.js validate",
+    "index": "npm run build && node dist/cli/main.js index",
+    "search": "npm run build && node dist/cli/main.js search"
+  },
+  "dependencies": {
+    "commander": "12.1.0",
+    "gray-matter": "4.0.3",
+    "zod": "3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "20.14.15",
+    "typescript": "5.5.4",
+    "vitest": "4.1.7"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

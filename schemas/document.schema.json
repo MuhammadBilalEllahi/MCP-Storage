@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aeg.local/schemas/document.schema.json",
+  "title": "AEG Context Brain Document",
+  "type": "object",
+  "required": ["frontmatter", "content", "path"],
+  "properties": {
+    "frontmatter": { "$ref": "frontmatter.schema.json" },
+    "title": { "type": "string" },
+    "content": { "type": "string" },
+    "path": { "type": "string" }
+  }
+}

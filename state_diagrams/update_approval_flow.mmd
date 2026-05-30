@@ -1,0 +1,21 @@
+stateDiagram-v2
+    [*] --> ProposedUpdate
+
+    ProposedUpdate --> ValidateSchema
+    ValidateSchema --> DetectDuplicates
+    DetectDuplicates --> DetectConflicts
+    DetectConflicts --> GenerateDiff
+
+    GenerateDiff --> AwaitUserApproval
+
+    AwaitUserApproval --> ApplyPatch: approved
+    AwaitUserApproval --> ModifyPatch: user requests edits
+    AwaitUserApproval --> CancelPatch: rejected
+
+    ModifyPatch --> GenerateDiff
+    ApplyPatch --> Reindex
+    Reindex --> CommitToGit
+    CommitToGit --> Done
+
+    CancelPatch --> Done
+    Done --> [*]
