@@ -2,7 +2,9 @@
 id: domains.web.admin_panel_architecture
 type: domain_doc
 status: draft
-owner: aeg
+owner: MuhammadBilalEllahi
+github_owner: MuhammadBilalEllahi
+source: github.com/MuhammadBilalEllahi/ai-context-brain
 domain:
   - web
 tags:

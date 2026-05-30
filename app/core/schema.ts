@@ -1,5 +1,11 @@
 import { z } from "zod";
-import { documentStatuses, documentTypes, type BrainFrontmatter } from "./types.js";
+import {
+  documentStatuses,
+  documentTypes,
+  requiredOwner,
+  requiredSource,
+  type BrainFrontmatter
+} from "./types.js";
 
 const listSchema = z.preprocess((value) => {
   if (value === undefined || value === null || value === "") {
@@ -33,7 +39,9 @@ export const frontmatterSchema = z
     id: z.string().min(1),
     type: z.enum(documentTypes),
     status: z.enum(documentStatuses),
-    owner: z.string().min(1),
+    owner: z.literal(requiredOwner),
+    github_owner: z.literal(requiredOwner),
+    source: z.literal(requiredSource),
     domain: listSchema.default([]),
     tags: listSchema.default([]),
     related: listSchema.default([]),

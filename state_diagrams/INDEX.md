@@ -2,7 +2,9 @@
 id: state_diagrams.index
 type: state_diagram
 status: active
-owner: aeg
+owner: MuhammadBilalEllahi
+github_owner: MuhammadBilalEllahi
+source: github.com/MuhammadBilalEllahi/ai-context-brain
 domain:
   - ai
 tags:

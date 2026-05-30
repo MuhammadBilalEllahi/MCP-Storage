@@ -23,6 +23,25 @@ export interface ClassifiedConversation {
   summary: string;
 }
 
+const routeRules: Array<{ pattern: RegExp; target: string }> = [
+  { pattern: /\b(notification|notifications)\b/i, target: "domains/flutter/notification_architecture.md" },
+  { pattern: /\b(cache|caching|invalidation)\b/i, target: "domains/flutter/cache_architecture.md" },
+  { pattern: /\b(media|upload|playback|image|video)\b/i, target: "domains/flutter/media_architecture.md" },
+  { pattern: /\b(route|routing|navigation|deeplink|deep link)\b/i, target: "domains/flutter/routing_architecture.md" },
+  { pattern: /\b(flutter|mobile|widget|provider|bloc|riverpod)\b/i, target: "domains/flutter/platform_architecture.md" },
+  { pattern: /\b(rbac|permission|permissions|role|roles|authorization)\b/i, target: "domains/backend/rbac_permissions.md" },
+  { pattern: /\b(security|auth|authentication|csrf|secret|secrets)\b/i, target: "domains/backend/security_architecture.md" },
+  { pattern: /\b(bff|backend for frontend)\b/i, target: "domains/backend/bff_strategy.md" },
+  { pattern: /\b(realtime|websocket|websockets|sse|subscription|event)\b/i, target: "domains/backend/realtime_architecture.md" },
+  { pattern: /\b(api|contract|contracts|endpoint|database|backend)\b/i, target: "domains/backend/api_contracts.md" },
+  { pattern: /\b(admin|dashboard)\b/i, target: "domains/web/admin_panel_architecture.md" },
+  { pattern: /\b(ssr|csr|rendering|hydration)\b/i, target: "domains/web/ssr_csr_strategy.md" },
+  { pattern: /\b(session|cookie)\b/i, target: "domains/web/auth_session.md" },
+  { pattern: /\b(web|frontend)\b/i, target: "domains/web/frontend_architecture.md" },
+  { pattern: /\b(prompt|chatgpt|claude|cursor|codegen)\b/i, target: "prompts/chatgpt_project_instructions.md" },
+  { pattern: /\b(agent|mcp|context pack|retrieval)\b/i, target: "domains/ai/agent_workflows.md" }
+];
+
 const rules: Array<{
   category: CandidateCategory;
   reason: string;
@@ -147,7 +166,7 @@ export function classifyConversation(text: string): ClassifiedConversation {
   };
 }
 
-export function targetForCategory(category: CandidateCategory): string {
+export function targetForCategory(category: CandidateCategory, text = ""): string {
   switch (category) {
     case "stable_user_preference":
       return "memory/user_preferences.md";
@@ -156,6 +175,11 @@ export function targetForCategory(category: CandidateCategory): string {
     case "feature_specific_context":
       return "projects/social_app/product_context.md";
     case "domain_architecture":
+      for (const rule of routeRules) {
+        if (rule.pattern.test(text)) {
+          return rule.target;
+        }
+      }
       return "domains/ai/ai_context_strategy.md";
     case "planned_future_system":
       return "implementation_plans/";
@@ -172,4 +196,8 @@ export function targetForCategory(category: CandidateCategory): string {
     default:
       return "conversation_summaries/";
   }
+}
+
+export function targetForCandidate(candidate: KnowledgeCandidate): string {
+  return targetForCategory(candidate.category, candidate.text);
 }

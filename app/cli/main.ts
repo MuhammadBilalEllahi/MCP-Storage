@@ -6,16 +6,17 @@ import { createSeedRepo } from "../core/seed.js";
 import { filterDocs, findDocById, readAllDocs } from "../core/markdown.js";
 import { findBrainRoot } from "../core/paths.js";
 import { validateBrain } from "../core/validation.js";
+import { runDoctor } from "../core/doctor.js";
 import { rebuildIndexes } from "../indexer/indexer.js";
 import { searchDocs } from "../search/sqlite.js";
-import { applyProposal } from "../writers/apply.js";
+import { applyProposal, requiredApprovalToken } from "../writers/apply.js";
 import { proposeUpdateFromFile } from "../writers/proposals.js";
 import type { DocFilter } from "../core/types.js";
 
 const program = new Command();
 
 program
-  .name("aeg-brain")
+  .name("brain")
   .description("Markdown-first AI context brain CLI")
   .version("0.1.0")
   .option("--root <path>", "brain root", process.cwd());
@@ -51,6 +52,17 @@ program
   .description("Validate markdown frontmatter, duplicate ids, and internal links")
   .action(() => {
     const result = validateBrain(rootFromOptions());
+    console.log(JSON.stringify(result, null, 2));
+    if (!result.ok) {
+      process.exitCode = 1;
+    }
+  });
+
+program
+  .command("doctor")
+  .description("Print a JSON health report for the context brain")
+  .action(() => {
+    const result = runDoctor(rootFromOptions());
     console.log(JSON.stringify(result, null, 2));
     if (!result.ok) {
       process.exitCode = 1;
@@ -142,10 +154,16 @@ program
 program
   .command("apply-update")
   .argument("<patchId>", "proposal id or path")
+  .option("--approve", "explicitly approve applying the proposal")
+  .option("--approval <token>", `approval token; must be ${requiredApprovalToken}`)
   .option("--no-commit", "apply without creating a Git commit")
   .description("Apply an approved proposal, rebuild indexes, and create a Git commit when possible")
-  .action((patchId: string, options: { commit?: boolean }) => {
-    const result = applyProposal(rootFromOptions(), patchId, { commit: options.commit });
+  .action((patchId: string, options: { commit?: boolean; approve?: boolean; approval?: string }) => {
+    const result = applyProposal(rootFromOptions(), patchId, {
+      commit: options.commit,
+      approve: options.approve,
+      approval: options.approval
+    });
     console.log(JSON.stringify(result, null, 2));
   });
 

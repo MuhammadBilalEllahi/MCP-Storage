@@ -2,7 +2,9 @@
 id: domains.ai.prompt_architecture
 type: domain_doc
 status: active
-owner: aeg
+owner: MuhammadBilalEllahi
+github_owner: MuhammadBilalEllahi
+source: github.com/MuhammadBilalEllahi/ai-context-brain
 domain:
   - ai
 tags:

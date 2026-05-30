@@ -6,7 +6,7 @@ import { filterDocs, findDocById, readAllDocs } from "../core/markdown.js";
 import { searchDocs } from "../search/sqlite.js";
 import { loadGraph, graphNeighbors } from "../graph/graph.js";
 import { rebuildIndexes } from "../indexer/indexer.js";
-import { applyProposal } from "../writers/apply.js";
+import { applyProposal, requiredApprovalToken } from "../writers/apply.js";
 import {
   createAdrProposal,
   createImplementationPlanProposal,
@@ -29,12 +29,12 @@ type JsonRpcResponse = {
   error?: { code: number; message: string };
 };
 
-const root = findBrainRoot(process.env.AEG_BRAIN_ROOT ?? process.cwd());
+const root = findBrainRoot(process.env.CONTEXT_BRAIN_ROOT ?? process.cwd());
 
 const tools = [
   {
     name: "search",
-    description: "Search AEG Context Brain docs using keyword search and metadata filters.",
+    description: "Search AI Context Brain docs using keyword search and metadata filters.",
     inputSchema: {
       type: "object",
       properties: {
@@ -90,14 +90,15 @@ const tools = [
   },
   {
     name: "apply_update",
-    description: "Apply an approved update proposal. This is a write action and requires explicit user approval.",
+    description: `Apply an approved update proposal. This is a destructive/write action and requires approval: ${requiredApprovalToken}.`,
     inputSchema: {
       type: "object",
       properties: {
-        patch_id: { type: "string" },
+        patchId: { type: "string" },
+        approval: { type: "string", const: requiredApprovalToken },
         commit: { type: "boolean" }
       },
-      required: ["patch_id"]
+      required: ["patchId", "approval"]
     }
   },
   {
@@ -196,7 +197,17 @@ function callTool(name: string, args: Record<string, unknown>): unknown {
     }
 
     case "apply_update":
-      return applyProposal(root, argString(args, "patch_id"), { commit: args.commit !== false });
+      if (args.approval !== requiredApprovalToken) {
+        return {
+          refused: true,
+          reason: `apply_update is a destructive/write action and requires approval: ${requiredApprovalToken}`,
+          wroteFiles: false
+        };
+      }
+      return applyProposal(root, argString(args, "patchId"), {
+        commit: args.commit !== false,
+        approval: String(args.approval)
+      });
 
     case "create_adr":
       return createAdrProposal(root, {
@@ -230,7 +241,7 @@ function handle(request: JsonRpcRequest): JsonRpcResponse | undefined {
         result: {
           protocolVersion: "2025-06-18",
           capabilities: { tools: {} },
-          serverInfo: { name: "aeg-context-brain", version: "0.1.0" }
+          serverInfo: { name: "ai-context-brain", version: "0.1.0" }
         }
       };
     }

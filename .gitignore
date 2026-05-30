@@ -1,4 +1,8 @@
 node_modules/
 dist/
+.context-brain/
 .aeg-brain/
 *.log
+.env
+.DS_Store
+coverage/

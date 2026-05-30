@@ -2,7 +2,9 @@
 id: domains.backend.security_architecture
 type: domain_doc
 status: planned
-owner: aeg
+owner: MuhammadBilalEllahi
+github_owner: MuhammadBilalEllahi
+source: github.com/MuhammadBilalEllahi/ai-context-brain
 domain:
   - backend
 tags:

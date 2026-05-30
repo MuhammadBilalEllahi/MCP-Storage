@@ -2,7 +2,9 @@
 id: adr.0001.context_brain_architecture
 type: adr
 status: active
-owner: aeg
+owner: MuhammadBilalEllahi
+github_owner: MuhammadBilalEllahi
+source: github.com/MuhammadBilalEllahi/ai-context-brain
 domain:
   - ai
 tags:
@@ -29,7 +31,7 @@ AI chat memory is useful, but it is not a reliable source of truth for exact eng
 
 ## Decision
 
-Build AEG Context Brain as a markdown-first, Git-versioned knowledge graph with CLI and MCP access.
+Build AI Context Brain as a markdown-first, Git-versioned knowledge graph with CLI and MCP access.
 
 ## Consequences
 

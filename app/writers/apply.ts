@@ -16,6 +16,12 @@ export interface ApplyResult {
   };
 }
 
+export const requiredApprovalToken = "APPROVE_PATCH";
+
+export function hasPatchApproval(options: { approve?: boolean; approval?: string } = {}): boolean {
+  return options.approve === true || options.approval === requiredApprovalToken;
+}
+
 function applyOperation(root: string, operation: ProposalOperation): string {
   const absolutePath = assertInsideRoot(root, operation.path);
   ensureDir(path.dirname(absolutePath));
@@ -57,7 +63,7 @@ function gitCommit(root: string, patchId: string): ApplyResult["commit"] {
     return { attempted: true, ok: false, message: add.stderr || add.stdout || "git add failed" };
   }
 
-  const commit = spawnSync("git", ["commit", "-m", `Update AEG Context Brain: ${patchId}`], { cwd: root, encoding: "utf8" });
+  const commit = spawnSync("git", ["commit", "-m", `Update AI Context Brain: ${patchId}`], { cwd: root, encoding: "utf8" });
   if (commit.status !== 0) {
     return { attempted: true, ok: false, message: commit.stderr || commit.stdout || "git commit failed" };
   }
@@ -75,7 +81,11 @@ function markProposalApplied(root: string, proposal: UpdateProposal): void {
   }
 }
 
-export function applyProposal(root: string, patchId: string, options: { commit?: boolean } = {}): ApplyResult {
+export function applyProposal(root: string, patchId: string, options: { commit?: boolean; approve?: boolean; approval?: string } = {}): ApplyResult {
+  if (!hasPatchApproval(options)) {
+    throw new Error(`Refusing to apply update without explicit approval. Pass --approve or --approval ${requiredApprovalToken}.`);
+  }
+
   const proposal = getProposal(root, patchId);
   if (proposal.status === "applied") {
     throw new Error(`Proposal already applied: ${patchId}`);

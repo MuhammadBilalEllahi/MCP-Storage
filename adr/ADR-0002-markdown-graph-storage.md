@@ -2,7 +2,9 @@
 id: adr.0002.markdown_graph_storage
 type: adr
 status: active
-owner: aeg
+owner: MuhammadBilalEllahi
+github_owner: MuhammadBilalEllahi
+source: github.com/MuhammadBilalEllahi/ai-context-brain
 domain:
   - ai
 tags:

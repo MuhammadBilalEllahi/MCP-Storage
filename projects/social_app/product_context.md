@@ -2,7 +2,9 @@
 id: projects.social_app.product_context
 type: project_context
 status: draft
-owner: aeg
+owner: MuhammadBilalEllahi
+github_owner: MuhammadBilalEllahi
+source: github.com/MuhammadBilalEllahi/ai-context-brain
 domain:
   - product
 tags:

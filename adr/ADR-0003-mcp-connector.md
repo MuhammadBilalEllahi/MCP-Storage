@@ -2,7 +2,9 @@
 id: adr.0003.mcp_connector
 type: adr
 status: active
-owner: aeg
+owner: MuhammadBilalEllahi
+github_owner: MuhammadBilalEllahi
+source: github.com/MuhammadBilalEllahi/ai-context-brain
 domain:
   - ai
 tags:
@@ -29,7 +31,7 @@ AI clients need a standard way to search private knowledge, fetch documents, and
 
 ## Decision
 
-Expose AEG Context Brain through MCP tools for search, fetch, graph neighbors, project indexes, proposals, and approved apply operations.
+Expose AI Context Brain through MCP tools for search, fetch, graph neighbors, project indexes, proposals, and approved apply operations.
 
 ## Consequences
 

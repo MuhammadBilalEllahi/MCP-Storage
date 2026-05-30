@@ -2,11 +2,12 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
-import type { BrainFrontmatter, MarkdownDoc } from "../core/types.js";
+import { requiredOwner, requiredSource, type BrainFrontmatter, type MarkdownDoc } from "../core/types.js";
 import { ensureDir, proposalsDir, slugify, stableDate } from "../core/paths.js";
 import { findDocById, readAllDocs, renderMarkdown } from "../core/markdown.js";
 import {
   classifyConversation,
+  targetForCandidate,
   type CandidateCategory,
   type ClassifiedConversation,
   type KnowledgeCandidate
@@ -118,7 +119,9 @@ export function detectDuplicateDocs(root: string, title: string, docs = readAllD
 
 function makeFrontmatter(input: Partial<BrainFrontmatter> & Pick<BrainFrontmatter, "id" | "type" | "status">): BrainFrontmatter {
   return {
-    owner: "aeg",
+    owner: requiredOwner,
+    github_owner: requiredOwner,
+    source: requiredSource,
     domain: [],
     tags: [],
     related: [],
@@ -293,7 +296,7 @@ function generateDiff(operations: ProposalOperation[]): string {
     .map((operation) => {
       if (operation.action === "create_file") {
         return [
-          `diff --aeg-create ${operation.path}`,
+          `diff --context-create ${operation.path}`,
           `--- /dev/null`,
           `+++ ${operation.path}`,
           ...operation.content.split(/\r?\n/).map((line) => `+${line}`)
@@ -301,7 +304,7 @@ function generateDiff(operations: ProposalOperation[]): string {
       }
 
       return [
-        `diff --aeg-append ${operation.path}`,
+        `diff --context-append ${operation.path}`,
         `--- ${operation.path}`,
         `+++ ${operation.path}`,
         `+`,
@@ -327,7 +330,6 @@ export function createProposalFromText(root: string, conversationText: string, o
     ["stable_user_preference", "memory/user_preferences.md", "Stable Preferences", "Append stable user preferences."],
     ["architecture_principle", "memory/architecture_principles.md", "Architecture Principles", "Append architecture principles."],
     ["feature_specific_context", "projects/social_app/product_context.md", "Project Context", "Append feature-specific context."],
-    ["domain_architecture", "domains/ai/ai_context_strategy.md", "Domain Architecture", "Append domain architecture context."],
     ["reusable_ai_instruction", "prompts/chatgpt_project_instructions.md", "Reusable AI Instructions", "Append reusable AI instructions."],
     ["old_behavior", "projects/social_app/old_app_behavior.md", "Old Behavior", "Append preserved legacy behavior."]
   ];
@@ -336,6 +338,21 @@ export function createProposalFromText(root: string, conversationText: string, o
     const candidates = groups.get(category);
     if (candidates?.length) {
       operations.push(appendOperation(targetPath, sectionTitle, candidates, reason));
+    }
+  }
+
+  const domainCandidates = groups.get("domain_architecture");
+  if (domainCandidates?.length) {
+    const candidatesByTarget = new Map<string, KnowledgeCandidate[]>();
+    for (const candidate of domainCandidates) {
+      const target = targetForCandidate(candidate);
+      const list = candidatesByTarget.get(target) ?? [];
+      list.push(candidate);
+      candidatesByTarget.set(target, list);
+    }
+
+    for (const [targetPath, candidates] of candidatesByTarget.entries()) {
+      operations.push(appendOperation(targetPath, "Domain Architecture", candidates, "Append content-routed domain architecture context."));
     }
   }
 

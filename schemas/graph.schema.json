@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://aeg.local/schemas/graph.schema.json",
-  "title": "AEG Context Brain Graph",
+  "$id": "https://ai-context-brain.local/schemas/graph.schema.json",
+  "title": "AI Context Brain Graph",
   "type": "object",
   "required": ["nodes", "edges", "generated_at"],
   "properties": {

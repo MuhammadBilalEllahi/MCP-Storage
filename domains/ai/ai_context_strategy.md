@@ -2,7 +2,9 @@
 id: domains.ai.ai_context_strategy
 type: domain_doc
 status: active
-owner: aeg
+owner: MuhammadBilalEllahi
+github_owner: MuhammadBilalEllahi
+source: github.com/MuhammadBilalEllahi/ai-context-brain
 domain:
   - ai
 tags:
@@ -23,7 +25,7 @@ last_reviewed: 2026-05-30
 
 ## Purpose
 
-Define how AI agents retrieve, update, and trust AEG Context Brain.
+Define how AI agents retrieve, update, and trust AI Context Brain.
 
 ## Rules
 

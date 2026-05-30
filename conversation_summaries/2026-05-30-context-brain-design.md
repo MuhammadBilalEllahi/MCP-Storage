@@ -2,7 +2,9 @@
 id: conversation.2026_05_30.context_brain_design
 type: conversation_summary
 status: active
-owner: aeg
+owner: MuhammadBilalEllahi
+github_owner: MuhammadBilalEllahi
+source: github.com/MuhammadBilalEllahi/ai-context-brain
 domain:
   - ai
 tags:
@@ -21,7 +23,7 @@ last_reviewed: 2026-05-30
 
 ## Summary
 
-The conversation defined AEG Context Brain as a markdown-based, Git-versioned knowledge graph with MCP retrieval and approval-gated updates.
+The conversation defined AI Context Brain as a markdown-based, Git-versioned knowledge graph with MCP retrieval and approval-gated updates.
 
 ## Durable Takeaways
 

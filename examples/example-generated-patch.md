@@ -2,7 +2,9 @@
 id: examples.generated_patch
 type: conversation_summary
 status: draft
-owner: aeg
+owner: MuhammadBilalEllahi
+github_owner: MuhammadBilalEllahi
+source: github.com/MuhammadBilalEllahi/ai-context-brain
 domain:
   - ai
 tags:
@@ -15,14 +17,16 @@ supersedes: []
 last_reviewed: 2026-05-30
 ---
 
-diff --aeg-create conversation_summaries/2026-05-30-context_brain_follow_up-example.md
+diff --context-create conversation_summaries/2026-05-30-context_brain_follow_up-example.md
 --- /dev/null
 +++ conversation_summaries/2026-05-30-context_brain_follow_up-example.md
 +---
 +id: conversation.2026_05_30.context_brain_follow_up.example
 +type: conversation_summary
 +status: draft
-+owner: aeg
++owner: MuhammadBilalEllahi
++github_owner: MuhammadBilalEllahi
++source: github.com/MuhammadBilalEllahi/ai-context-brain
 +domain:
 +  - ai
 +tags:
@@ -42,7 +46,7 @@ diff --aeg-create conversation_summaries/2026-05-30-context_brain_follow_up-exam
 +
 +Curated update proposal generated from conversation meaning, not a raw transcript.
 
-diff --aeg-append memory/user_preferences.md
+diff --context-append memory/user_preferences.md
 --- memory/user_preferences.md
 +++ memory/user_preferences.md
 ++

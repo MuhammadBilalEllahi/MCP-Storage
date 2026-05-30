@@ -2,7 +2,9 @@
 id: prompts.chatgpt_project_instructions
 type: prompt
 status: active
-owner: aeg
+owner: MuhammadBilalEllahi
+github_owner: MuhammadBilalEllahi
+source: github.com/MuhammadBilalEllahi/ai-context-brain
 domain:
   - ai
 tags:
@@ -20,7 +22,7 @@ last_reviewed: 2026-05-30
 
 ## Before Coding
 
-Read AEG Context Brain for this project, especially architecture principles, old app behavior, implementation plans, and relevant ADRs. Then produce an understanding report before writing code.
+Read AI Context Brain for this project, especially architecture principles, old app behavior, implementation plans, and relevant ADRs. Then produce an understanding report before writing code.
 
 ## Updating Context
 

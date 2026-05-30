@@ -8,21 +8,24 @@ import { rebuildIndexes } from "../indexer/indexer.js";
 import { searchDocs } from "../search/sqlite.js";
 import { findDocById, readAllDocs, renderMarkdown } from "../core/markdown.js";
 import { buildGraph, graphNeighbors } from "../graph/graph.js";
-import { applyProposal } from "../writers/apply.js";
+import { applyProposal, requiredApprovalToken } from "../writers/apply.js";
 import {
   createProposalFromText,
   detectDuplicateDocs,
   saveProposal
 } from "../writers/proposals.js";
-import type { BrainFrontmatter } from "../core/types.js";
+import { requiredOwner, requiredSource, type BrainFrontmatter } from "../core/types.js";
+import { generatedDir } from "../core/paths.js";
+import { targetForCandidate } from "../policies/classifier.js";
+import { runDoctor } from "../core/doctor.js";
 
 function tempBrain(): string {
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), "aeg-brain-"));
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "brain-"));
   createSeedRepo(root, { git: false });
   return root;
 }
 
-describe("AEG Context Brain", () => {
+describe("AI Context Brain", () => {
   test("validates seeded frontmatter and internal links", () => {
     const root = tempBrain();
     const result = validateBrain(root);
@@ -36,7 +39,9 @@ describe("AEG Context Brain", () => {
       id: "tests.broken_link",
       type: "domain_doc",
       status: "draft",
-      owner: "aeg",
+      owner: requiredOwner,
+      github_owner: requiredOwner,
+      source: requiredSource,
       domain: ["ai"],
       tags: ["test"],
       related: ["missing/file.md"],
@@ -49,6 +54,35 @@ describe("AEG Context Brain", () => {
     const result = validateBrain(root);
     expect(result.ok).toBe(false);
     expect(result.errors.some((error) => error.message.includes("Broken related link"))).toBe(true);
+  });
+
+  test("requires MuhammadBilalEllahi metadata", () => {
+    const root = tempBrain();
+    const legacyOwner = ["a", "e", "g"].join("");
+    const frontmatter: BrainFrontmatter = {
+      id: "tests.bad_owner",
+      type: "domain_doc",
+      status: "draft",
+      owner: legacyOwner,
+      github_owner: requiredOwner,
+      source: requiredSource,
+      domain: ["ai"],
+      tags: ["test"],
+      related: [],
+      depends_on: [],
+      supersedes: [],
+      last_reviewed: "2026-05-30"
+    };
+    fs.writeFileSync(path.join(root, "domains/ai/bad-owner.md"), renderMarkdown(frontmatter, "# Bad Owner\n"), "utf8");
+
+    const result = validateBrain(root);
+    expect(result.ok).toBe(false);
+    expect(result.errors.some((error) => error.message.includes("Invalid literal value"))).toBe(true);
+  });
+
+  test("uses .context-brain as the generated directory", () => {
+    const root = tempBrain();
+    expect(generatedDir(root)).toBe(path.join(root, ".context-brain"));
   });
 
   test("generates graph edges and backlinks", () => {
@@ -72,6 +106,15 @@ describe("AEG Context Brain", () => {
     expect(doc?.title).toBe("Notification Architecture");
   });
 
+  test("search ranks notification architecture and RBAC permissions near the top", () => {
+    const root = tempBrain();
+    const notification = searchDocs(root, "notification architecture").slice(0, 2).map((result) => result.id);
+    const rbac = searchDocs(root, "rbac permissions").slice(0, 2).map((result) => result.id);
+
+    expect(notification).toContain("domains.flutter.notification_architecture");
+    expect(rbac).toContain("domains.backend.rbac_permissions");
+  });
+
   test("detects likely duplicate documents", () => {
     const root = tempBrain();
     const matches = detectDuplicateDocs(root, "Notification Architecture");
@@ -91,8 +134,16 @@ describe("AEG Context Brain", () => {
     saveProposal(root, proposal);
 
     expect(proposal.operations.length).toBeGreaterThan(1);
-    expect(proposal.diff).toContain("diff --aeg");
+    expect(proposal.diff).toContain("diff --context");
     expect(fs.existsSync(path.join(root, "implementation_plans/preference_always_require_approval_before_writing_durable_memory.md"))).toBe(false);
+  });
+
+  test("refuses to apply proposal without approval", () => {
+    const root = tempBrain();
+    const proposal = createProposalFromText(root, "Preference: Always keep approved context concise.");
+    saveProposal(root, proposal);
+
+    expect(() => applyProposal(root, proposal.id, { commit: false })).toThrow(/explicit approval/);
   });
 
   test("applies approved proposal and rebuilds indexes", () => {
@@ -104,10 +155,50 @@ describe("AEG Context Brain", () => {
     const proposal = createProposalFromText(root, conversation);
     saveProposal(root, proposal);
 
-    const result = applyProposal(root, proposal.id, { commit: false });
+    const result = applyProposal(root, proposal.id, { commit: false, approval: requiredApprovalToken });
 
     expect(result.applied.length).toBeGreaterThan(0);
     expect(result.indexes.docs).toBeGreaterThan(10);
     expect(result.commit.attempted).toBe(false);
+  });
+
+  test("classifier routes notification and RBAC to relevant domain docs", () => {
+    expect(targetForCandidate({
+      category: "domain_architecture",
+      text: "Notification architecture should preserve reply lifecycle.",
+      reason: "test",
+      confidence: 1
+    })).toBe("domains/flutter/notification_architecture.md");
+
+    expect(targetForCandidate({
+      category: "domain_architecture",
+      text: "RBAC permissions must define admin roles.",
+      reason: "test",
+      confidence: 1
+    })).toBe("domains/backend/rbac_permissions.md");
+  });
+
+  test("doctor reports legacy references", () => {
+    const root = tempBrain();
+    const legacyName = ["A", "E", "G"].join("");
+    const frontmatter: BrainFrontmatter = {
+      id: "tests.legacy_reference",
+      type: "conversation_summary",
+      status: "draft",
+      owner: requiredOwner,
+      github_owner: requiredOwner,
+      source: requiredSource,
+      domain: ["ai"],
+      tags: ["test"],
+      related: [],
+      depends_on: [],
+      supersedes: [],
+      last_reviewed: "2026-05-30"
+    };
+    fs.writeFileSync(path.join(root, "conversation_summaries/legacy.md"), renderMarkdown(frontmatter, `# Legacy\n\nOld ${legacyName} naming remains here.\n`), "utf8");
+
+    const report = runDoctor(root);
+    expect(report.aegLegacyReferences.count).toBeGreaterThan(0);
+    expect(report.ok).toBe(false);
   });
 });

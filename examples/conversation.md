@@ -2,7 +2,9 @@
 id: examples.conversation
 type: conversation_summary
 status: draft
-owner: aeg
+owner: MuhammadBilalEllahi
+github_owner: MuhammadBilalEllahi
+source: github.com/MuhammadBilalEllahi/ai-context-brain
 domain:
   - ai
 tags:
@@ -27,7 +29,7 @@ Decision: The MCP connector exposes read tools automatically, but apply_update i
 
 State diagram: Notification reply flow should include proposed, validated, sent, acknowledged, failed, and retried states.
 
-Prompt: Before coding, ask the AI to read AEG Context Brain and produce an understanding report.
+Prompt: Before coding, ask the AI to read AI Context Brain and produce an understanding report.
 
 Open question: Should semantic search use sqlite-vec or LanceDB later?
 

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-05-30T11:05:59.981Z",
+  "generated_at": "2026-05-30T18:25:03.732Z",
   "nodes": [
     {
       "id": "root.graph_index",
@@ -34,7 +34,7 @@
     {
       "id": "root.readme",
       "path": "README.md",
-      "title": "AEG Context Brain",
+      "title": "AI Context Brain",
       "type": "project_context",
       "status": "active",
       "tags": [

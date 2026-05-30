@@ -20,11 +20,16 @@ export const documentStatuses = [
 export type DocumentType = (typeof documentTypes)[number];
 export type DocumentStatus = (typeof documentStatuses)[number];
 
+export const requiredOwner = "MuhammadBilalEllahi";
+export const requiredSource = "github.com/MuhammadBilalEllahi/ai-context-brain";
+
 export interface BrainFrontmatter {
   id: string;
   type: DocumentType;
   status: DocumentStatus;
   owner: string;
+  github_owner: string;
+  source: string;
   domain: string[];
   tags: string[];
   related: string[];

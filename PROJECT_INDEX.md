@@ -2,7 +2,9 @@
 id: root.project_index
 type: project_context
 status: active
-owner: aeg
+owner: MuhammadBilalEllahi
+github_owner: MuhammadBilalEllahi
+source: github.com/MuhammadBilalEllahi/ai-context-brain
 domain:
   - ai
 tags:
@@ -21,7 +23,7 @@ last_reviewed: 2026-05-30
 
 ## Purpose
 
-This file is the first retrieval map for AEG Context Brain. Future AI agents should read it before searching broadly.
+This file is the first retrieval map for AI Context Brain. Future AI agents should read it before searching broadly.
 
 ## Core Folders
 

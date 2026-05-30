@@ -3,7 +3,7 @@ import path from "node:path";
 
 const ignoredDirs = new Set([
   ".git",
-  ".aeg-brain",
+  ".context-brain",
   "node_modules",
   "dist",
   ".next",
@@ -44,7 +44,7 @@ export function findBrainRoot(start = process.cwd()): string {
 }
 
 export function generatedDir(root: string): string {
-  return path.join(root, ".aeg-brain");
+  return path.join(root, ".context-brain");
 }
 
 export function proposalsDir(root: string): string {

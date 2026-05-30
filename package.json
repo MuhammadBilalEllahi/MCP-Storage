@@ -1,19 +1,26 @@
 {
-  "name": "aeg-context-brain",
+  "name": "ai-context-brain",
   "version": "0.1.0",
   "description": "Markdown-first AI context brain with graph indexing, CLI workflows, and an MCP bridge.",
   "type": "module",
   "private": true,
   "bin": {
-    "aeg-brain": "./dist/cli/main.js",
-    "aeg-brain-mcp": "./dist/mcp-server/server.js"
+    "brain": "./dist/cli/main.js",
+    "brain-mcp": "./dist/mcp-server/server.js"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "test": "vitest run",
-    "validate": "npm run build && node dist/cli/main.js validate",
-    "index": "npm run build && node dist/cli/main.js index",
-    "search": "npm run build && node dist/cli/main.js search"
+    "brain:init": "node dist/cli/main.js init",
+    "brain:validate": "node dist/cli/main.js validate",
+    "brain:doctor": "node dist/cli/main.js doctor",
+    "brain:index": "node dist/cli/main.js index",
+    "brain:search": "node dist/cli/main.js search",
+    "brain:fetch": "node dist/cli/main.js fetch",
+    "brain:list-docs": "node dist/cli/main.js list-docs",
+    "brain:ingest": "node dist/cli/main.js ingest",
+    "brain:propose-update": "node dist/cli/main.js propose-update",
+    "brain:apply-update": "node dist/cli/main.js apply-update"
   },
   "dependencies": {
     "commander": "12.1.0",
@@ -21,7 +28,7 @@
     "zod": "3.23.8"
   },
   "devDependencies": {
-    "@types/node": "20.14.15",
+    "@types/node": "20.19.0",
     "typescript": "5.5.4",
     "vitest": "4.1.7"
   },

@@ -90,8 +90,95 @@ function filterWhere(filter: DocFilter): string {
   return clauses.length ? ` AND ${clauses.join(" AND ")}` : "";
 }
 
+function termsFor(value: string): string[] {
+  return value
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .map((term) => term.trim())
+    .filter((term) => term.length > 1);
+}
+
+function countTermHits(value: string, terms: string[]): number {
+  const lower = value.toLowerCase();
+  return terms.reduce((sum, term) => sum + (lower.includes(term) ? 1 : 0), 0);
+}
+
+function pathSegments(doc: MarkdownDoc): string[] {
+  return doc.relativePath
+    .toLowerCase()
+    .replace(/\.[^.]+$/, "")
+    .split(/[\/_\\.-]+/)
+    .filter(Boolean);
+}
+
+function headings(body: string): string {
+  return body
+    .split(/\r?\n/)
+    .filter((line) => /^#{1,6}\s+/.test(line))
+    .join("\n");
+}
+
+function isRootOrGeneratedDoc(doc: MarkdownDoc): boolean {
+  const pathName = doc.relativePath.toLowerCase();
+  return (
+    pathName === "readme.md" ||
+    pathName === "project_index.md" ||
+    pathName === "routing_rules.md" ||
+    pathName === "graph_index.md" ||
+    pathName === "graph_index.json" ||
+    pathName.endsWith("/index.md") ||
+    doc.frontmatter.tags.includes("generated") ||
+    doc.frontmatter.tags.includes("index")
+  );
+}
+
+function queryAllowsRootDocs(query: string): boolean {
+  return /\b(index|routing|route|graph|project index|readme|generated)\b/i.test(query);
+}
+
+function scoreDoc(doc: MarkdownDoc, query: string, terms: string[]): number {
+  const title = doc.title.toLowerCase();
+  const titleSlug = title.replace(/[^a-z0-9]+/g, " ").trim();
+  const queryLower = query.toLowerCase().trim();
+  const pathBits = pathSegments(doc);
+  const tagText = doc.frontmatter.tags.join(" ").toLowerCase();
+  const domainText = doc.frontmatter.domain.join(" ").toLowerCase();
+  const headingText = headings(doc.body).toLowerCase();
+  const bodyText = doc.body.toLowerCase();
+
+  let score = 0;
+
+  if (title === queryLower || titleSlug === queryLower) score += 120;
+  if (title.includes(queryLower)) score += 80;
+  score += countTermHits(title, terms) * 24;
+  score += terms.filter((term) => pathBits.includes(term)).length * 18;
+  score += countTermHits(tagText, terms) * 16;
+  score += countTermHits(domainText, terms) * 12;
+  score += countTermHits(headingText, terms) * 9;
+  score += countTermHits(bodyText, terms) * 2;
+
+  const normalizedPath = pathBits.join(" ");
+  if (normalizedPath.includes(queryLower)) score += 45;
+
+  if (isRootOrGeneratedDoc(doc) && !queryAllowsRootDocs(query)) {
+    score -= 45;
+  }
+
+  if (doc.frontmatter.status === "archived" || doc.frontmatter.status === "deprecated") {
+    score -= 10;
+  }
+
+  return score;
+}
+
+function makeSnippet(doc: MarkdownDoc, terms: string[]): string {
+  const lines = doc.body.split(/\r?\n/).filter((line) => line.trim().length > 0);
+  const hit = lines.find((line) => terms.some((term) => line.toLowerCase().includes(term)));
+  return (hit ?? doc.body).slice(0, 240);
+}
+
 function fallbackSearch(root: string, query: string, filter: DocFilter = {}, limit = 10): SearchResult[] {
-  const queryTerms = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const queryTerms = termsFor(query);
   const docs = readAllDocs(root).filter((doc) => {
     if (filter.type && doc.frontmatter.type !== filter.type) return false;
     if (filter.status && doc.frontmatter.status !== filter.status) return false;
@@ -102,8 +189,7 @@ function fallbackSearch(root: string, query: string, filter: DocFilter = {}, lim
 
   return docs
     .map((doc) => {
-      const haystack = `${doc.title}\n${doc.body}\n${doc.frontmatter.tags.join(" ")}`.toLowerCase();
-      const score = queryTerms.reduce((sum, term) => sum + (haystack.includes(term) ? 1 : 0), 0);
+      const score = scoreDoc(doc, query, queryTerms);
       return { doc, score };
     })
     .filter((item) => item.score > 0)
@@ -113,7 +199,7 @@ function fallbackSearch(root: string, query: string, filter: DocFilter = {}, lim
       id: doc.frontmatter.id,
       title: doc.title,
       path: doc.relativePath,
-      snippet: doc.body.slice(0, 240),
+      snippet: makeSnippet(doc, queryTerms),
       type: doc.frontmatter.type,
       status: doc.frontmatter.status,
       tags: doc.frontmatter.tags,
@@ -124,6 +210,11 @@ function fallbackSearch(root: string, query: string, filter: DocFilter = {}, lim
 export function searchDocs(root: string, query: string, filter: DocFilter = {}, limit = 10): SearchResult[] {
   if (!query.trim()) {
     return [];
+  }
+
+  const ranked = fallbackSearch(root, query, filter, limit);
+  if (ranked.length > 0) {
+    return ranked;
   }
 
   const dbPath = searchDbPath(root);

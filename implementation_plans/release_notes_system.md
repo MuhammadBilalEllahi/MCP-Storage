@@ -2,7 +2,9 @@
 id: impl.release_notes_system
 type: implementation_plan
 status: planned
-owner: aeg
+owner: MuhammadBilalEllahi
+github_owner: MuhammadBilalEllahi
+source: github.com/MuhammadBilalEllahi/ai-context-brain
 domain:
   - backend
   - web

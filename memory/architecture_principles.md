@@ -2,7 +2,9 @@
 id: memory.architecture_principles
 type: memory
 status: active
-owner: aeg
+owner: MuhammadBilalEllahi
+github_owner: MuhammadBilalEllahi
+source: github.com/MuhammadBilalEllahi/ai-context-brain
 domain:
   - ai
   - backend

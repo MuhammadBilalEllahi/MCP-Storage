@@ -2,7 +2,9 @@
 id: implementation_plans.index
 type: implementation_plan
 status: active
-owner: aeg
+owner: MuhammadBilalEllahi
+github_owner: MuhammadBilalEllahi
+source: github.com/MuhammadBilalEllahi/ai-context-brain
 domain:
   - backend
   - flutter

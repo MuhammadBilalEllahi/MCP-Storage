@@ -2,7 +2,9 @@
 id: impl.notification_replies
 type: implementation_plan
 status: planned
-owner: aeg
+owner: MuhammadBilalEllahi
+github_owner: MuhammadBilalEllahi
+source: github.com/MuhammadBilalEllahi/ai-context-brain
 domain:
   - flutter
   - backend

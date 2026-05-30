@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://aeg.local/schemas/frontmatter.schema.json",
-  "title": "AEG Context Brain Frontmatter",
+  "$id": "https://ai-context-brain.local/schemas/frontmatter.schema.json",
+  "title": "AI Context Brain Frontmatter",
   "type": "object",
-  "required": ["id", "type", "status", "owner", "tags", "related", "depends_on", "supersedes", "last_reviewed"],
+  "required": ["id", "type", "status", "owner", "github_owner", "source", "tags", "related", "depends_on", "supersedes", "last_reviewed"],
   "properties": {
     "id": { "type": "string", "minLength": 1 },
     "type": {
@@ -14,7 +14,9 @@
       "type": "string",
       "enum": ["active", "planned", "deprecated", "archived", "draft"]
     },
-    "owner": { "type": "string", "minLength": 1 },
+    "owner": { "type": "string", "const": "MuhammadBilalEllahi" },
+    "github_owner": { "type": "string", "const": "MuhammadBilalEllahi" },
+    "source": { "type": "string", "const": "github.com/MuhammadBilalEllahi/ai-context-brain" },
     "domain": {
       "type": "array",
       "items": { "type": "string" }
